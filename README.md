@@ -30,7 +30,7 @@ question itself.
 | An item sheet — Activities tab or the header menu | Opens on that item, ready to give it another use |
 | The hammer on one activity’s row | Opens that use, filled in, ready to change |
 | A creature sheet — Features or Inventory tab, or the header menu | Opens with the tab you pressed it on already chosen, and every other choice still one click away |
-| The Items sidebar | Opens with nothing assumed |
+| The Items sidebar — its own row at the top, under Create Item | Opens with nothing assumed, and builds a world item |
 | Right-click an item row · click a picture on an item sheet · drop an image file · hover and press Ctrl+V | **Change icon**, as before |
 
 ## The problem it solves
@@ -90,11 +90,12 @@ then. A monster's bite is five answers.
 - **Grant conditions by ticking them** — the effect gets the right `statuses`,
   a duration derived from the ability's duration, and, on a save activity,
   lands only on a failed save unless you say otherwise
-- **Add bonuses by name, without leaving the window** — all 54 are listed beside
-  the thing you are building with a search box above them, so you pick "AC bonus"
-  or "Advantage on all saves" instead of remembering
+- **Add bonuses by name, without leaving the window** — all 122 are listed beside
+  the thing you are building with a search box above them, so you pick "AC bonus",
+  "Intelligence score (raise or lower by)" or "Disadvantage on Intelligence saves" instead of remembering
   `system.attributes.ac.bonus`. Midi-QoL entries appear only when Midi-QoL is
-  active. This used to open a second window, and it was the biggest single reason
+  active; advantage and disadvantage on a single save, check, skill or initiative
+  use dnd5e's own roll modes and work without it (114 entries then). This used to open a second window, and it was the biggest single reason
   the module felt like a maze.
 - **Pick an icon by looking at it** — a grid of real pictures with a search box,
   instead of reading filenames in a file browser: ~7,300 images across 13 folders
@@ -179,8 +180,9 @@ Every preset opens a panel for the part that most often needs changing:
 
 - **Conditions** — tick Prone, Frightened, Paralyzed and the rest; the effect is
   created with the right `statuses` and linked to the activity properly
-- **Stat changes** — pick by name from a searchable list of 54 (AC bonus, speed,
-  saving throws, ability scores, resistances, Midi advantage) listed right there
+- **Stat changes** — pick by name from a searchable list of 122 (AC bonus, speed,
+  saving throws, ability scores set or raised and lowered, advantage or
+  disadvantage on one roll, resistances, Midi advantage) listed right there
   in the window, instead of remembering `system.attributes.ac.bonus`, then edit
   the value inline
 - **How long it lasts** — a number and a unit
@@ -225,9 +227,23 @@ question. Press **Create** and choose *Magic item*.
    like `1d6 + 1`, daily, on a rest, or never. A potion instead holds doses and
    destroys itself when the last one is drunk.
 4. **What it grants** — conditions and stat changes, from the same searchable
-   list of 54 the Forge uses. Say whether it takes hold *while worn* — a real
+   list of 122 the Forge uses. Say whether it takes hold *while worn* — a real
    `transfer` effect, which dnd5e keeps switched off until the item is equipped
    and attuned — or *when a power is used*, which is how a potion works.
+
+   **Special rules** sit underneath, for things no bonus can say. The module runs
+   them in play:
+
+   - **Works while carried** — the item does its job from the pack, equipped or
+     not. Attunement still counts if the item asks for it.
+   - **Damage dice roll larger** — one damage type, from spells, weapons or
+     anything, one to four sizes: d4 → d6 → d8 → d10 → d12, and no further.
+     Fire Bolt's 1d10 becomes 1d12; other bonuses added to the roll are left alone.
+   - **Spells that target the holder spend a charge and have no effect on them** —
+     any spell from anyone else, friend or foe, while charges last; a spell the
+     holder casts on themselves does not count. Needs Midi-QoL, which is the only
+     thing that knows a spell's targets before it lands; a player casting at
+     someone they do not own has the charge spent by the GM.
 5. **What it does** — any number of powers: **a spell it casts**, an attack, a
    saving throw, automatic damage, healing, a granted effect, or a
    **+1 / +2 / +3 upgrade** applied to some *other* weapon or armour. Each power
@@ -259,6 +275,7 @@ tells the truth after you edit the numbers. A preview panel shows it as you go.
 
 > กด **ไอเทมเวทมนตร์** บนแท็บ Inventory ของชีตไหนก็ได้ หรือในแถบ Items — เดินห้าขั้น: เลือกชนิดของ → ชื่อ/ความหายาก/attune → ประจุ → บัฟที่ให้ → พลังที่ใช้ได้
 > คำบรรยายเขียนให้อัตโนมัติทั้ง EN/TH และโบนัสเวทลงช่องที่ dnd5e อ่านจริง ไม่ใช่แค่เขียนไว้ในข้อความ
+> ขั้นบัฟที่ให้มี **กติกาพิเศษ**: แค่พกก็ทำงาน, ลูกเต๋าดาเมจใหญ่ขึ้นตามประเภท (สูงสุด d12), และเวทที่เล็งมาที่ผู้ถือจะใช้ประจุแล้วไม่มีผล (ต้องมี Midi-QoL)
 
 ## Who can use it
 
