@@ -313,7 +313,7 @@ enforced by the server.
 | | |
 |---|---|
 | Foundry VTT | v14 (verified 14.367) |
-| System | dnd5e 5.3+ (verified 5.3.3) |
+| System | dnd5e 5.3+ (verified 5.3.3 and 6.1.2) |
 | Languages | English, ไทย |
 
 ## Installation
